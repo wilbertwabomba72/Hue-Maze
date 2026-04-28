@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hue Maze</title>
+  <meta name="description" content="Hue Maze is a relaxing offline color flow puzzle game built around gradients, shapes, and calm progression.">
+  <style>
+    :root {
+      --bg: #090d18;
+      --panel: rgba(26, 31, 47, 0.86);
+      --panel-border: rgba(102, 220, 230, 0.22);
+      --text: #f4ede3;
+      --muted: #a8b0c7;
+      --accent-a: #40d3cf;
+      --accent-b: #f36a97;
+      --accent-c: #7f8eff;
+      --accent-d: #ffc457;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 28%, rgba(41, 160, 150, 0.28), transparent 23rem),
+        radial-gradient(circle at 80% 32%, rgba(107, 41, 73, 0.30), transparent 24rem),
+        linear-gradient(180deg, #090d18 0%, #0b1020 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      color: #8dcfd9;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    h1, h2 {
+      font-family: "Georgia", "Times New Roman", serif;
+      margin: 0;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.4rem);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 42rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-card,
+    .section,
+    .shot {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card {
+      padding: 24px;
+    }
+
+    .hero-card img,
+    .shot img {
+      display: block;
+      width: 100%;
+      border-radius: 22px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: #0d1221;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .a { background: var(--accent-a); }
+    .b { background: var(--accent-b); }
+    .c { background: var(--accent-c); }
+    .d { background: var(--accent-d); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 34px 0;
+    }
+
+    .section {
+      padding: 22px;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .section p,
+    .section li {
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .shot {
+      padding: 14px;
+    }
+
+    .shot strong {
+      display: block;
+      margin: 12px 6px 4px;
+      font-size: 1rem;
+    }
+
+    .shot span {
+      display: block;
+      margin: 0 6px 4px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: #9fe9ec;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .wrap {
+        width: min(100% - 20px, 680px);
+        padding-top: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Hue Maze</div>
+        <h1>Arrange light into coherent motion.</h1>
+        <p class="subtitle">
+          Hue Maze is a relaxing offline color puzzle game where scattered gradients become elegant flow again through careful swaps, anchor reading, and spatial reasoning.
+        </p>
+        <div class="pill-row">
+          <div class="pill a">50 Levels</div>
+          <div class="pill b">Offline Play</div>
+          <div class="pill c">Local Progress Save</div>
+          <div class="pill d">Square, Triangle &amp; Hex Boards</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="appstore_assets/iphone_6_5/01_menu_1284x2778.png" alt="Hue Maze main menu">
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="section">
+        <h2>How It Plays</h2>
+        <p>Tap two movable tiles to swap them. Fixed anchor tiles stay in place and help you rebuild a smooth gradient across the board.</p>
+      </article>
+      <article class="section">
+        <h2>Designed To Calm</h2>
+        <p>Dark gallery-like presentation, soft color transitions, and restrained sound design keep the experience focused and soothing.</p>
+      </article>
+      <article class="section">
+        <h2>Difficulty That Grows</h2>
+        <p>Early sectors teach the visual language gently, while later sectors introduce denser boards and more demanding color paths.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Features</h2>
+      <ul>
+        <li>Offline-only single-player experience</li>
+        <li>50 handcrafted-feeling procedurally arranged sectors</li>
+        <li>Square, triangle, and hex-based puzzle boards</li>
+        <li>Star ratings based on moves and time</li>
+        <li>On-device progress saving and audio preferences</li>
+      </ul>
+    </section>
+
+    <section class="section" style="margin-top: 22px;">
+      <h2>Screenshot Highlights</h2>
+      <div class="gallery">
+        <article class="shot">
+          <img src="appstore_assets/iphone_6_5/02_level_select_1284x2778.png" alt="Level select view">
+          <strong>Browse sectors</strong>
+          <span>Jump into any unlocked board and continue your flow.</span>
+        </article>
+        <article class="shot">
+          <img src="appstore_assets/iphone_6_5/03_square_grid_1284x2778.png" alt="Square grid gameplay">
+          <strong>Readable square gradients</strong>
+          <span>Start with clean color transitions and anchor-guided learning.</span>
+        </article>
+        <article class="shot">
+          <img src="appstore_assets/iphone_6_5/04_triangle_grid_1284x2778.png" alt="Triangle grid gameplay">
+          <strong>Shift into triangles</strong>
+          <span>New board geometry changes how you read pathways through color.</span>
+        </article>
+        <article class="shot">
+          <img src="appstore_assets/iphone_6_5/06_hex_cool_1284x2778.png" alt="Advanced hex gameplay">
+          <strong>Deeper later sectors</strong>
+          <span>Denser layouts reward patience, observation, and subtle correction.</span>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">
+      Need the privacy policy? Open <a href="privacy.html">privacy.html</a>.
+    </p>
+  </main>
+</body>
+</html>
